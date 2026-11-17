@@ -1,569 +1,427 @@
-// Cardápio Completo
-const menuData = [
-    {
-        id: 1,
-        name: "Pizza de Mussarela",
-        category: "pizzas",
-        price: 45.90,
-        image: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&q=80",
-        description: "Molho de tomate, mussarela, orégano e azeitonas",
-        options: [
-            { id: "size", title: "Tamanho", required: true, items: [
-                { label: "Broto", price: 0 },
-                { label: "Média", price: 5 },
-                { label: "Grande", price: 10 }
-            ]},
-            { id: "border", title: "Borda", required: false, items: [
-                { label: "Sem recheio", price: 0 },
-                { label: "Recheada de queijo", price: 5 }
-            ]}
-        ]
-    },
-    {
-        id: 2,
-        name: "Pizza Calabresa",
-        category: "pizzas",
-        price: 52.90,
-        image: "https://images.unsplash.com/photo-1593584708970-1c565c0b7c60?w=400&q=80",
-        description: "Calabresa fatiada, cebola, mussarela e molho",
-        options: [
-            { id: "size", title: "Tamanho", required: true, items: [
-                { label: "Broto", price: 0 },
-                { label: "Média", price: 6 },
-                { label: "Grande", price: 12 }
-            ]},
-            { id: "border", title: "Borda", required: false, items: [
-                { label: "Sem recheio", price: 0 },
-                { label: "Recheada de queijo", price: 5 }
-            ]}
-        ]
-    },
-    {
-        id: 3,
-        name: "Pizza Portuguesa",
-        category: "pizzas",
-        price: 58.90,
-        image: "https://images.unsplash.com/photo-1604382355076-af4b0eb60143?w=400&q=80",
-        description: "Presunto, ovos, cebola, ervilha, palmito e mussarela",
-        options: [
-            { id: "size", title: "Tamanho", required: true, items: [
-                { label: "Broto", price: 0 },
-                { label: "Média", price: 7 },
-                { label: "Grande", price: 14 }
-            ]},
-            { id: "border", title: "Borda", required: false, items: [
-                { label: "Sem recheio", price: 0 },
-                { label: "Recheada de queijo", price: 5 }
-            ]}
-        ]
-    },
-    {
-        id: 4,
-        name: "Lasanha Bolonhesa",
-        category: "meals",
-        price: 38.90,
-        image: "https://images.unsplash.com/photo-1619895092538-128836cb4945?w=400&q=80",
-        description: "Massa fresca, carne moída, molho branco e queijo gratinado",
-        options: [
-            { id: "portion", title: "Tamanho da porção", required: true, items: [
-                { label: "Individual", price: 0 },
-                { label: "Família", price: 15 }
-            ]}
-        ]
-    },
-    {
-        id: 5,
-        name: "Macarrão Carbonara",
-        category: "meals",
-        price: 42.00,
-        image: "https://images.unsplash.com/photo-1612874742237-652622158bd3?w=400&q=80",
-        description: "Espaguete, bacon, ovos e queijo parmesão",
-        options: [
-            { id: "doneness", title: "Ponto da massa", required: false, items: [
-                { label: "Ao dente", price: 0 },
-                { label: "Bem cozida", price: 0 }
-            ]}
-        ]
-    },
-    {
-        id: 6,
-        name: "Refrigerante Lata",
-        category: "drinks",
-        price: 6.00,
-        image: "https://images.unsplash.com/photo-1625772230130-8c7110d83e92?w=400&q=80",
-        description: "350ml — gelado",
-        options: [
-            { id: "flavor", title: "Sabor", required: true, items: [
-                { label: "Coca-Cola", price: 0 },
-                { label: "Guaraná Antarctica", price: 0 },
-                { label: "Fanta Laranja", price: 0 },
-                { label: "Fanta Uva", price: 0 }
-            ]}
-        ]
-    },
-    {
-        id: 7,
-        name: "Suco Natural",
-        category: "drinks",
-        price: 12.00,
-        image: "https://images.unsplash.com/photo-1590369387948-9954c9c1361c?w=400&q=80",
-        description: "400ml — frutas frescas",
-        options: [
-            { id: "flavor", title: "Sabor", required: true, items: [
-                { label: "Laranja", price: 0 },
-                { label: "Maracujá", price: 0 },
-                { label: "Limão", price: 0 },
-                { label: "Abacaxi", price: 0 }
-            ]}
-        ]
-    },
-    {
-        id: 8,
-        name: "Cerveja Garrafa",
-        category: "drinks",
-        price: 18.00,
-        image: "https://images.unsplash.com/photo-1608270586620-248524c67de9?w=400&q=80",
-        description: "600ml",
-        options: [
-            { id: "brand", title: "Marca", required: true, items: [
-                { label: "Skol", price: 0 },
-                { label: "Brahma", price: 0 },
-                { label: "Antarctica", price: 0 }
-            ]}
-        ]
-    },
-    {
-        id: 9,
-        name: "Pudim",
-        category: "desserts",
-        price: 15.00,
-        image: "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400&q=80",
-        description: "Leite condensado com calda de caramelo",
-        options: []
-    },
-    {
-        id: 10,
-        name: "Sorvete 3 Sabores",
-        category: "desserts",
-        price: 22.00,
-        image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&q=80",
-        description: "Bola de 150ml cada",
-        options: [
-            { id: "flavor1", title: "1º Sabor", required: true, items: [
-                { label: "Chocolate", price: 0 },
-                { label: "Morango", price: 0 },
-                { label: "Coco", price: 0 },
-                { label: "Baunilha", price: 0 }
-            ]},
-            { id: "flavor2", title: "2º Sabor", required: true, items: [
-                { label: "Chocolate", price: 0 },
-                { label: "Morango", price: 0 },
-                { label: "Coco", price: 0 },
-                { label: "Baunilha", price: 0 }
-            ]},
-            { id: "flavor3", title: "3º Sabor", required: true, items: [
-                { label: "Chocolate", price: 0 },
-                { label: "Morango", price: 0 },
-                { label: "Coco", price: 0 },
-                { label: "Baunilha", price: 0 }
-            ]}
-        ]
-    }
-];
-
-// Estado
-let tableNumber = null;
-let cart = [];
-let currentProduct = null;
-let quantity = 1;
-let selectedOptions = {};
-
-// Elementos das Telas
-const screens = {
-    entry: document.getElementById('screenEntry'),
-    menu: document.getElementById('screenMenu'),
-    cart: document.getElementById('screenCart'),
-    success: document.getElementById('screenSuccess')
+const CONFIG = {
+  horaAbertura: 0,
+  horaFechamento: 24,
+  textoStatusAberto: "ABERTO ",
+  textoStatusFechado: "FECHADO ",
+  corStatusAberto: "#22c55e",
+  corStatusFechado: "#dc2626",
+  numeroWhatsApp: "5519989021323",
+  nomeLoja: "Alison Burger",
+  taxaEntregaFixa: 8.00
 };
-
-// Inicialização
-document.addEventListener('DOMContentLoaded', () => {
-    renderProducts(menuData);
-    setupEventListeners();
+const carrinho = [];
+let produtoAtual = null;
+let quantidadeAtual = 1;
+let adicionaisSelecionados = [];
+let observacaoProdutoAtual = "";
+// Elementos
+const abrirCarrinhoBtn = document.getElementById('abrir-carrinho');
+const modalCarrinho = document.getElementById('modal-carrinho');
+const fecharModalBtn = document.getElementById('fechar-modal');
+const btnLimparCarrinho = document.getElementById('btn-limpar');
+const listaItensCarrinho = document.getElementById('lista-itens-carrinho');
+const alertaFechado = document.getElementById('alerta-fechado');
+const btnEntendi = document.getElementById('btn-entendi');
+const campoBusca = document.getElementById('campoBusca');
+const carrinhoContainer = document.getElementById('carrinho-container');
+const resumoValorEl = document.getElementById('resumo-valor');
+const badgeQtdEl = document.getElementById('badge-qtd');
+const blocoAdicionaisEl = document.getElementById('bloco-adicionais');
+const observacaoItemEl = document.getElementById('observacao-item');
+const subtotaisEl = document.getElementById('subtotal-itens');
+const valorTotalEl = document.getElementById('valor-total');
+const nomeEl = document.getElementById('nome-cliente');
+const avisoGeral = document.getElementById('aviso-geral');
+const tipoAtendimentoEl = document.getElementById('tipo-atendimento');
+const campoTaxaEntregaEl = document.getElementById('campo-taxa-entrega');
+const blocoEnderecoEl = document.getElementById('bloco-endereco');
+const taxaEntregaEl = document.getElementById('taxa-entrega');
+const cepEl = document.getElementById('cep');
+const numeroEl = document.getElementById('numero');
+const complementoEl = document.getElementById('complemento');
+const ruaEl = document.getElementById('rua');
+const bairroEl = document.getElementById('bairro');
+const cidadeUfEl = document.getElementById('cidade-uf');
+const pagamentoEl = document.getElementById('forma-pagamento');
+const observacaoGeralEl = document.getElementById('observacao');
+const modalProduto = document.getElementById('modal-produto');
+const btnVoltarLista = document.getElementById('btn-voltar');
+const imgDetalhe = document.getElementById('img-detalhe');
+const nomeDetalhe = document.getElementById('nome-detalhe');
+const descricaoDetalhe = document.getElementById('descricao-detalhe');
+const precoOriginalEl = document.getElementById('preco-original');
+const precoPromocionalEl = document.getElementById('preco-promocional');
+const listaAdicionaisEl = document.getElementById('lista-adicionais');
+const qtdAtualEl = document.getElementById('qtd-atual');
+const diminuirQtdBtn = document.getElementById('diminuir-qtd');
+const aumentarQtdBtn = document.getElementById('aumentar-qtd');
+const btnAdicionarDetalhe = document.getElementById('btn-adicionar-detalhe');
+const pontoCab = document.getElementById('cab-ponto-status');
+const textoCab = document.getElementById('cab-texto-status');
+// ==============================================
+// NAVEGAÇÃO - NÃO SAI DO SITE
+// ==============================================
+window.addEventListener('load', () => {
+  history.pushState({fixo: true}, '');
+  history.pushState({fixo: true}, '');
+});
+window.addEventListener('popstate', (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  
+  if (modalProduto && !modalProduto.classList.contains('oculto')) {
+    modalProduto.classList.add('oculto');
+    document.body.style.overflow = 'auto';
+    history.pushState({fixo: true}, '');
+    return;
+  }
+  
+  if (modalCarrinho && !modalCarrinho.classList.contains('oculto')) {
+    modalCarrinho.classList.add('oculto');
+    document.body.style.overflow = 'auto';
+    history.pushState({fixo: true}, '');
+    return;
+  }
+  window.scrollTo({top:0});
+  history.pushState({fixo: true}, '');
+});
+// ==============================================
+// Status da loja
+function verificarStatusLoja(mostrarAviso = false) {
+  const horaAtual = new Date().getHours();
+  const lojaAberta = horaAtual >= CONFIG.horaAbertura && horaAtual < CONFIG.horaFechamento;
+  if(pontoCab && textoCab){
+    pontoCab.style.backgroundColor = lojaAberta ? CONFIG.corStatusAberto : CONFIG.corStatusFechado;
+    textoCab.textContent = lojaAberta ? CONFIG.textoStatusAberto : CONFIG.textoStatusFechado;
+  }
+  if (!lojaAberta && mostrarAviso) alertaFechado.classList.remove("oculto");
+  return lojaAberta;
+}
+verificarStatusLoja();
+setInterval(verificarStatusLoja, 60000);
+btnEntendi?.addEventListener('click', () => alertaFechado.classList.add("oculto"));
+// Limpar carrinho
+function limparTudoCarrinho() {
+  carrinho.length = 0; listaItensCarrinho.innerHTML = '';
+  subtotaisEl.textContent = '0,00'; valorTotalEl.textContent = '0,00';
+  badgeQtdEl.textContent = '0'; resumoValorEl.textContent = 'R$ 0,00';
+  carrinhoContainer.classList.remove('ativo'); 
+  nomeEl.value = '';
+  tipoAtendimentoEl.value = 'retirada'; pagamentoEl.value = 'Dinheiro';
+  observacaoGeralEl.value = ''; avisoGeral.classList.add('oculto');
+  campoTaxaEntregaEl.classList.add('oculto'); blocoEnderecoEl.classList.add('oculto');
+  modalCarrinho.classList.add('oculto'); document.body.style.overflow = 'auto';
+}
+btnLimparCarrinho?.addEventListener('click', limparTudoCarrinho);
+// Tipo de atendimento
+tipoAtendimentoEl?.addEventListener('change', () => {
+  if (tipoAtendimentoEl.value === 'entrega') {
+    campoTaxaEntregaEl.classList.remove('oculto');
+    blocoEnderecoEl.classList.remove('oculto');
+    taxaEntregaEl.value = CONFIG.taxaEntregaFixa.toFixed(2).replace('.', ',');
+  } else {
+    campoTaxaEntregaEl.classList.add('oculto');
+    blocoEnderecoEl.classList.add('oculto');
+  }
+  atualizarCarrinho();
+});
+// Abrir produto
+document.querySelectorAll('.produto').forEach(produto => {
+  produto.addEventListener('click', () => {
+    if (!verificarStatusLoja(true)) return;
+    const temAdicionais = (produto.dataset.temAdicionais || 'sim').toLowerCase() === 'sim';
+    produtoAtual = {
+      nome: produto.dataset.nome,
+      preco: parseFloat(produto.dataset.preco),
+      descricao: produto.dataset.descricao || 'Sem descrição.',
+      imagem: produto.dataset.imagem || '',
+      adicionais: temAdicionais ? [
+        { nome: 'Bacon Suculento', preco: 2.90 },
+        { nome: 'Queijo Extra', preco: 2.50 },
+        { nome: 'Catupiry', preco: 2.00 },
+        { nome: 'Ovo', preco: 1.50 }
+      ] : []
+    };
+    quantidadeAtual = 1; adicionaisSelecionados = []; observacaoProdutoAtual = "";
+    qtdAtualEl.textContent = quantidadeAtual; observacaoItemEl.value = "";
+    imgDetalhe.src = produtoAtual.imagem;
+    nomeDetalhe.textContent = produtoAtual.nome;
+    descricaoDetalhe.textContent = produtoAtual.descricao;
+    precoOriginalEl.textContent = `R$ ${(produtoAtual.preco * 1.2).toFixed(2).replace('.', ',')}`;
+    precoPromocionalEl.textContent = `R$ ${produtoAtual.preco.toFixed(2).replace('.', ',')}`;
+    atualizarTotalDetalhe();
+    blocoAdicionaisEl.classList.toggle('oculto', !temAdicionais);
+    listaAdicionaisEl.innerHTML = '';
+    produtoAtual.adicionais.forEach((add, idx) => {
+      const addEl = document.createElement('div');
+      addEl.className = 'adicional-item';
+      addEl.innerHTML = `
+        <div><div class="adicional-nome">${add.nome}</div><div class="adicional-preco">+ R$ ${add.preco.toFixed(2).replace('.', ',')}</div></div>
+        <button class="btn-add-adicional" data-idx="${idx}">+</button>
+      `;
+      listaAdicionaisEl.appendChild(addEl);
+    });
+    modalProduto.classList.remove('oculto'); 
+    document.body.style.overflow = 'hidden';
+    history.pushState({fixo: true}, '');
+  });
+});
+btnVoltarLista?.addEventListener('click', () => {
+  modalProduto.classList.add('oculto');
+  document.body.style.overflow = 'auto';
+});
+diminuirQtdBtn?.addEventListener('click', () => {
+  if (quantidadeAtual > 1) { quantidadeAtual--; qtdAtualEl.textContent = quantidadeAtual; atualizarTotalDetalhe(); }
+});
+aumentarQtdBtn?.addEventListener('click', () => {
+  quantidadeAtual++; qtdAtualEl.textContent = quantidadeAtual; atualizarTotalDetalhe();
+});
+listaAdicionaisEl?.addEventListener('click', (e) => {
+  const btn = e.target.closest('.btn-add-adicional');
+  if (!btn) return;
+  const idx = parseInt(btn.dataset.idx);
+  const adicional = produtoAtual.adicionais[idx];
+  const posicao = adicionaisSelecionados.findIndex(a => a.nome === adicional.nome);
+  if (posicao === -1) {
+    adicionaisSelecionados.push(adicional); btn.textContent = '✓'; btn.classList.add('selecionado');
+  } else {
+    adicionaisSelecionados.splice(posicao, 1); btn.textContent = '+'; btn.classList.remove('selecionado');
+  }
+  atualizarTotalDetalhe();
+});
+function atualizarTotalDetalhe() {
+  if(!produtoAtual) return;
+  const totalAdicionais = adicionaisSelecionados.reduce((soma, a) => soma + a.preco, 0);
+  const total = (produtoAtual.preco + totalAdicionais) * quantidadeAtual;
+  btnAdicionarDetalhe.textContent = `Adicionar R$ ${total.toFixed(2).replace('.', ',')}`;
+}
+btnAdicionarDetalhe?.addEventListener('click', () => {
+  if (!verificarStatusLoja(true)) return;
+  
+  observacaoProdutoAtual = observacaoItemEl ? observacaoItemEl.value.trim() : "";
+  const nomeCompleto = adicionaisSelecionados.length 
+    ? `${produtoAtual.nome} (${adicionaisSelecionados.map(a => a.nome).join(', ')})`
+    : produtoAtual.nome;
+  const precoTotal = produtoAtual.preco + adicionaisSelecionados.reduce((soma, a) => soma + a.preco, 0);
+  
+  carrinho.push({ 
+    nome: nomeCompleto, 
+    preco: precoTotal, 
+    quantidade: quantidadeAtual,
+    observacao: observacaoProdutoAtual
+  });
+  
+  atualizarCarrinho();
+  
+  const aviso = document.createElement('div');
+  aviso.style.cssText = 'position:fixed;top:15px;left:50%;transform:translateX(-50%);background:#22c55e;color:white;padding:10px 20px;border-radius:6px;font-weight:bold;z-index:99999;';
+  aviso.textContent = '✅ Adicionado!';
+  document.body.appendChild(aviso);
+  setTimeout(() => aviso.remove(), 1500);
+  
+  quantidadeAtual = 1;
+  adicionaisSelecionados = [];
+  observacaoProdutoAtual = "";
+  qtdAtualEl.textContent = "1";
+  if(observacaoItemEl) observacaoItemEl.value = "";
+  document.querySelectorAll('.btn-add-adicional').forEach(botao => {
+    botao.textContent = '+';
+    botao.classList.remove('selecionado');
+  });
+  atualizarTotalDetalhe();
+});
+function atualizarCarrinho() {
+  listaItensCarrinho.innerHTML = '';
+  let totalItens = 0; let qtdTotal = 0;
+  const usaTaxaEntrega = tipoAtendimentoEl.value === 'entrega';
+  const taxa = usaTaxaEntrega ? CONFIG.taxaEntregaFixa : 0;
+  
+  if (carrinho.length === 0) {
+    subtotaisEl.textContent = '0,00'; valorTotalEl.textContent = '0,00';
+    badgeQtdEl.textContent = '0'; resumoValorEl.textContent = 'R$ 0,00';
+    carrinhoContainer.classList.remove('ativo');
+    return;
+  }
+  
+  carrinhoContainer.classList.add('ativo');
+  carrinho.forEach((item, index) => {
+    const totalItem = item.preco * item.quantidade;
+    totalItens += totalItem; qtdTotal += item.quantidade;
+    const itemEl = document.createElement('div');
+    itemEl.className = 'item-carrinho';
+    itemEl.innerHTML = `
+      <div class="item-info">
+        <h4 class="item-nome">${item.nome}</h4>
+        ${item.observacao ? `<p class="item-obs">Obs: ${item.observacao}</p>` : ''}
+        <p class="item-preco-unit">R$ ${item.preco.toFixed(2).replace('.', ',')} cada</p>
+      </div>
+      <div class="qtd-controle">
+        <button class="qtd-btn diminuir-item" data-index="${index}">&minus;</button>
+        <span class="qtd-valor">${item.quantidade}</span>
+        <button class="qtd-btn aumentar-item" data-index="${index}">+</button>
+      </div>
+      <div class="item-total">R$ ${totalItem.toFixed(2).replace('.', ',')}</div>
+    `;
+    listaItensCarrinho.appendChild(itemEl);
+  });
+  const totalFinal = totalItens + taxa;
+  subtotaisEl.textContent = totalItens.toFixed(2).replace('.', ',');
+  valorTotalEl.textContent = totalFinal.toFixed(2).replace('.', ',');
+  badgeQtdEl.textContent = qtdTotal;
+  resumoValorEl.textContent = `R$ ${totalItens.toFixed(2).replace('.', ',')}`;
+  adicionarEventosCarrinho();
+}
+function adicionarEventosCarrinho() {
+  document.querySelectorAll('.aumentar-item').forEach(b => b.addEventListener('click', () => {
+    const idx = parseInt(b.dataset.index); carrinho[idx].quantidade++; atualizarCarrinho();
+  }));
+  document.querySelectorAll('.diminuir-item').forEach(b => b.addEventListener('click', () => {
+    const idx = parseInt(b.dataset.index);
+    if (carrinho[idx].quantidade > 1) carrinho[idx].quantidade--;
+    else carrinho.splice(idx, 1);
+    atualizarCarrinho();
+  }));
+}
+abrirCarrinhoBtn?.addEventListener('click', () => {
+  if (carrinho.length === 0) return;
+  if (!verificarStatusLoja(true)) return;
+  atualizarCarrinho(); 
+  modalCarrinho.classList.remove('oculto');
+  document.body.style.overflow = 'hidden'; 
+  avisoGeral.classList.add('oculto');
+  history.pushState({fixo: true}, '');
+});
+fecharModalBtn?.addEventListener('click', () => {
+  modalCarrinho.classList.add('oculto');
+  document.body.style.overflow = 'auto';
+});
+document.querySelectorAll('.categoria-btn').forEach(botao => {
+  botao.addEventListener('click', () => {
+    document.querySelectorAll('.categoria-btn').forEach(b => b.classList.remove('ativo'));
+    botao.classList.add('ativo');
+    const cat = botao.dataset.categoria;
+    document.querySelectorAll('.produto').forEach(p => {
+      p.style.display = (cat === 'todos' || p.dataset.categoria === cat) ? 'flex' : 'none';
+    });
+    campoBusca.value = '';
+  });
+});
+campoBusca?.addEventListener('input', () => {
+  const termo = campoBusca.value.toLowerCase().trim();
+  document.querySelectorAll('.produto').forEach(p => {
+    p.style.display = p.dataset.nome.toLowerCase().includes(termo) ? 'flex' : 'none';
+  });
+});
+document.getElementById('btn-finalizar')?.addEventListener('click', () => {
+  avisoGeral.classList.add('oculto');
+  const nome = nomeEl.value.trim();
+  const pagamento = pagamentoEl.value;
+  const tipoAtendimento = tipoAtendimentoEl.value;
+  const taxa = tipoAtendimento === 'entrega' ? CONFIG.taxaEntregaFixa : 0;
+  const totalItens = carrinho.reduce((s, i) => s + (i.preco * i.quantidade), 0);
+  const totalGeral = totalItens + taxa;
+  const numeroPedido = Math.floor(Math.random() * 9000) + 1000;
+  const dataPedido = new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+  const observacaoGeral = observacaoGeralEl ? observacaoGeralEl.value.trim() : '';
+  if (carrinho.length === 0) { avisoGeral.textContent = 'Adicione pelo menos um produto!'; avisoGeral.classList.remove('oculto'); return; }
+  if (!nome) { avisoGeral.textContent = 'Informe seu nome completo!'; avisoGeral.classList.remove('oculto'); return; }
+  if (tipoAtendimento === 'entrega') {
+    const cepValido = cepEl.value.trim().replace(/\D/g, '').length === 8;
+    if (!cepValido) { avisoGeral.textContent = 'Informe um CEP válido!'; avisoGeral.classList.remove('oculto'); return; }
+    if (!ruaEl.value.trim()) { avisoGeral.textContent = 'Aguarde o preenchimento do endereço!'; avisoGeral.classList.remove('oculto'); return; }
+    if (!numeroEl.value.trim()) { avisoGeral.textContent = 'Informe o número da residência!'; avisoGeral.classList.remove('oculto'); return; }
+  }
+  let enderecoCompleto = '';
+  if (tipoAtendimento === 'entrega') {
+    enderecoCompleto = `${ruaEl.value}, Nº ${numeroEl.value}`;
+    if (complementoEl.value.trim()) enderecoCompleto += `\n  Complemento: ${complementoEl.value.trim()}`;
+    enderecoCompleto += `\n  Bairro: ${bairroEl.value}`;
+    enderecoCompleto += `\n  Cidade/UF: ${cidadeUfEl.value}`;
+    enderecoCompleto += `\n  CEP: ${cepEl.value}`;
+  }
+  let mensagem = `=====================================
+            ALISON BURGER
+=====================================
+PEDIDO Nº: ${numeroPedido}
+EMITIDO EM: ${dataPedido}
+-------------------------------------
+CLIENTE: ${nome}
+TIPO DE ATENDIMENTO: ${tipoAtendimento === 'retirada' ? 'RETIRADA NA LOJA' : 'ENTREGA'}
+${tipoAtendimento === 'entrega' ? `
+-------------------------------------
+ENDEREÇO:
+${enderecoCompleto}` : ''}
+-------------------------------------
+ITEM                   QTD   VALOR
+-------------------------------------
+`;
+  carrinho.forEach(item => {
+    const valorItem = (item.preco * item.quantidade).toFixed(2).replace('.', ',');
+    mensagem += `${item.nome.padEnd(22)} ${String(item.quantidade).padStart(2)}    R$ ${valorItem}\n`;
+    if(item.observacao) mensagem += `⚠️ Obs do item: ${item.observacao}\n`;
+    mensagem += `\n`;
+  });
+  mensagem += `-------------------------------------
+SUBTOTAL...............: R$ ${totalItens.toFixed(2).replace('.', ',')}
+TAXA DE ENTREGA........: R$ ${taxa.toFixed(2).replace('.', ',')}
+-------------------------------------
+TOTAL A PAGAR..........: R$ ${totalGeral.toFixed(2).replace('.', ',')}
+-------------------------------------
+FORMA DE PAGAMENTO.....: ${pagamento}
+${observacaoGeral ? `
+-------------------------------------
+📝 OBSERVAÇÃO GERAL DO PEDIDO:
+${observacaoGeral}` : ''}
+=====================================
+      OBRIGADO PELA PREFERÊNCIA!
+`;
+  const urlWhatsApp = `https://wa.me/${CONFIG.numeroWhatsApp}?text=${encodeURIComponent(mensagem)}`;
+  window.open(urlWhatsApp, '_blank');
+  limparTudoCarrinho();
 });
 
-// Trocar Tela
-function switchScreen(name) {
-    Object.values(screens).forEach(s => s.classList.remove('active'));
-    screens[name].classList.add('active');
-    window.scrollTo(0, 0);
-}
+// ==============================================
+// ✅ BUSCA AUTOMÁTICA DE CEP (ViaCEP) — ADICIONADO
+// ==============================================
+cepEl?.addEventListener('blur', buscarCEP);
+cepEl?.addEventListener('input', function() {
+  if (this.value.replace(/\D/g, '').length < 8) {
+    ruaEl.value = '';
+    bairroEl.value = '';
+    cidadeUfEl.value = '';
+  }
+});
 
-// Renderizar Produtos
-function renderProducts(list) {
-    const grid = document.getElementById('productsGrid');
-    grid.innerHTML = '';
-    
-    list.forEach(product => {
-        const card = document.createElement('div');
-        card.className = 'product-card';
-        card.dataset.category = product.category;
-        card.innerHTML = `
-            <img src="${product.image}" alt="${product.name}" class="product-img" loading="lazy">
-            <div class="product-info">
-                <h3 class="product-name">${product.name}</h3>
-                <p class="product-desc">${product.description}</p>
-                <div class="product-bottom">
-                    <span class="product-price">R$ ${product.price.toFixed(2).replace('.', ',')}</span>
-                    <button class="add-btn" data-id="${product.id}">
-                        <i class="fas fa-plus"></i>
-                    </button>
-                </div>
-            </div>
-        `;
-        grid.appendChild(card);
-    });
+async function buscarCEP() {
+  let cep = cepEl.value.replace(/\D/g, '');
+  
+  if (cep.length !== 8) {
+    avisoGeral.textContent = 'Digite um CEP com 8 dígitos!';
+    avisoGeral.classList.remove('oculto');
+    return;
+  }
 
-    // Delegar cliques
-    grid.addEventListener('click', (e) => {
-        const btn = e.target.closest('.add-btn');
-        if (btn) {
-            openProductModal(parseInt(btn.dataset.id));
-        }
-        const card = e.target.closest('.product-card');
-        if (card && !e.target.closest('.add-btn')) {
-            const id = parseInt(card.querySelector('.add-btn').dataset.id);
-            openProductModal(id);
-        }
-    });
-}
+  try {
+    const resposta = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+    const dados = await resposta.json();
 
-// Configurar Eventos
-function setupEventListeners() {
-    // Entrada
-    document.getElementById('startBtn').addEventListener('click', () => {
-        const input = document.getElementById('tableNumber');
-        const val = parseInt(input.value.trim());
-        if (!val || val < 1) {
-            input.style.borderColor = '#e63946';
-            input.focus();
-            return;
-        }
-        tableNumber = val;
-        document.getElementById('currentTable').textContent = tableNumber;
-        switchScreen('menu');
-    });
-
-    // Categorias
-    document.querySelectorAll('.cat-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-            document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
-            tab.classList.add('active');
-            const cat = tab.dataset.cat;
-            const filtered = cat === 'all' ? menuData : menuData.filter(p => p.category === cat);
-            renderProducts(filtered);
-        });
-    });
-
-    // Navegação
-    document.getElementById('cartBtn').addEventListener('click', () => {
-        updateCartScreen();
-        switchScreen('cart');
-    });
-    document.getElementById('backToMenu').addEventListener('click', () => switchScreen('menu'));
-    document.getElementById('goToMenuBtn').addEventListener('click', () => switchScreen('menu'));
-
-    // Modal
-    document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
-    document.getElementById('modalBackdrop').addEventListener('click', closeModal);
-    document.getElementById('qtyMinus').addEventListener('click', () => {
-        if (quantity > 1) {
-            quantity--;
-            document.getElementById('qtyValue').textContent = quantity;
-            updateModalTotal();
-        }
-    });
-    document.getElementById('qtyPlus').addEventListener('click', () => {
-        quantity++;
-        document.getElementById('qtyValue').textContent = quantity;
-        updateModalTotal();
-    });
-    document.getElementById('addToCartBtn').addEventListener('click', addToCart);
-
-    // Enviar Pedido
-    document.getElementById('submitOrderBtn').addEventListener('click', submitOrder);
-
-    // Novo Pedido
-    document.getElementById('newOrderBtn').addEventListener('click', () => {
-        cart = [];
-        updateCartBadge();
-        switchScreen('menu');
-    });
-}
-
-// Abrir Modal
-function openProductModal(id) {
-    currentProduct = menuData.find(p => p.id === id);
-    if (!currentProduct) return;
-
-    quantity = 1;
-    selectedOptions = {};
-
-    // Preencher dados
-    document.getElementById('modalImg').src = currentProduct.image;
-    document.getElementById('modalName').textContent = currentProduct.name;
-    document.getElementById('modalDesc').textContent = currentProduct.description;
-    document.getElementById('modalPrice').textContent = `R$ ${currentProduct.price.toFixed(2).replace('.', ',')}`;
-    document.getElementById('qtyValue').textContent = '1';
-    document.getElementById('noteInput').value = '';
-
-    // Montar opções
-    const optionsContainer = document.getElementById('optionsSection');
-    optionsContainer.innerHTML = '';
-    
-    if (currentProduct.options.length === 0) {
-        optionsContainer.innerHTML = '<p style="color:#9ca3af;font-size:14px;">Sem opções adicionais</p>';
-    } else {
-        currentProduct.options.forEach(optionGroup => {
-            const groupEl = document.createElement('div');
-            groupEl.className = 'option-group';
-            groupEl.innerHTML = `
-                <h4>${optionGroup.title}${optionGroup.required ? ' *' : ''}</h4>
-                <div class="option-buttons" data-group="${optionGroup.id}">
-                    ${optionGroup.items.map((item, idx) => `
-                        <button class="option-btn" data-group="${optionGroup.id}" data-index="${idx}" data-price="${item.price}">
-                            ${item.label}${item.price > 0 ? ` (+R$ ${item.price.toFixed(2).replace('.', ',')})` : ''}
-                        </button>
-                    `).join('')}
-                </div>
-            `;
-            optionsContainer.appendChild(groupEl);
-
-            // Selecionar primeira opção automaticamente se obrigatória
-            setTimeout(() => {
-                const buttons = groupEl.querySelectorAll('.option-btn');
-                if (optionGroup.required && buttons.length > 0) {
-                    buttons[0].classList.add('selected');
-                    selectedOptions[optionGroup.id] = {
-                        label: optionGroup.items[0].label,
-                        price: optionGroup.items[0].price
-                    };
-                    updateModalTotal();
-                }
-                buttons.forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        buttons.forEach(b => b.classList.remove('selected'));
-                        btn.classList.add('selected');
-                        const idx = parseInt(btn.dataset.index);
-                        selectedOptions[optionGroup.id] = {
-                            label: optionGroup.items[idx].label,
-                            price: optionGroup.items[idx].price
-                        };
-                        updateModalTotal();
-                    });
-                });
-            }, 0);
-        });
+    if (dados.erro) {
+      avisoGeral.textContent = 'CEP não encontrado! Verifique o número.';
+      avisoGeral.classList.remove('oculto');
+      ruaEl.value = '';
+      bairroEl.value = '';
+      cidadeUfEl.value = '';
+      return;
     }
 
-    updateModalTotal();
+    ruaEl.value = dados.logradouro || '';
+    bairroEl.value = dados.bairro || '';
+    cidadeUfEl.value = `${dados.localidade}/${dados.uf}`;
+    avisoGeral.classList.add('oculto');
 
-    // Mostrar modal
-    document.getElementById('modalBackdrop').classList.add('active');
-    document.getElementById('productModal').classList.add('active');
-    document.body.style.overflow = 'hidden';
-}
-
-// Fechar Modal
-function closeModal() {
-    document.getElementById('modalBackdrop').classList.remove('active');
-    document.getElementById('productModal').classList.remove('active');
-    document.body.style.overflow = '';
-    currentProduct = null;
-    selectedOptions = {};
-}
-
-// Atualizar Total no Modal
-function updateModalTotal() {
-    if (!currentProduct) return;
-    
-    let extras = 0;
-    Object.values(selectedOptions).forEach(opt => {
-        if (opt.price) extras += opt.price;
-    });
-    
-    const unitPrice = currentProduct.price + extras;
-    const total = unitPrice * quantity;
-    document.getElementById('addTotal').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
-}
-
-// Adicionar ao Carrinho
-function addToCart() {
-    if (!currentProduct) return;
-
-    // Validar opções obrigatórias
-    const missingRequired = currentProduct.options.filter(g => 
-        g.required && !selectedOptions[g.id]
-    );
-    if (missingRequired.length > 0) {
-        alert(`Escolha: ${missingRequired.map(g => g.title).join(', ')}`);
-        return;
-    }
-
-    // Montar detalhes
-    let details = '';
-    let extraSum = 0;
-    for (const key in selectedOptions) {
-        const opt = selectedOptions[key];
-        if (details) details += ' • ';
-        details += opt.label;
-        if (opt.price) extraSum += opt.price;
-    }
-
-    const note = document.getElementById('noteInput').value.trim();
-    if (note) {
-        details += (details ? ' • ' : '') + `Obs: ${note}`;
-    }
-
-    const unitPrice = currentProduct.price + extraSum;
-
-    // Verificar se já existe mesmo item
-    const itemId = `${currentProduct.id}-${btoa(details).slice(0, 20)}`;
-    const existingIndex = cart.findIndex(i => i.uid === itemId);
-
-    if (existingIndex > -1) {
-        cart[existingIndex].quantity += quantity;
-    } else {
-        cart.push({
-            uid: itemId,
-            id: currentProduct.id,
-            name: currentProduct.name,
-            basePrice: currentProduct.price,
-            extraPrice: extraSum,
-            unitPrice: unitPrice,
-            quantity: quantity,
-            details: details,
-            image: currentProduct.image
-        });
-    }
-
-    updateCartBadge();
-    closeModal();
-
-    // Feedback visual
-    const btn = document.getElementById('addToCartBtn');
-    const original = btn.innerHTML;
-    btn.innerHTML = '<i class="fas fa-check"></i> Adicionado!';
-    btn.style.background = '#22c55e';
-    setTimeout(() => {
-        btn.innerHTML = original;
-        btn.style.background = '';
-    }, 1500);
-}
-
-// Atualizar Contador do Carrinho
-function updateCartBadge() {
-    const total = cart.reduce((sum, item) => sum + item.quantity, 0);
-    document.getElementById('cartBadge').textContent = total;
-}
-
-// Atualizar Tela do Carrinho
-function updateCartScreen() {
-    const emptyState = document.getElementById('emptyCart');
-    const itemsList = document.getElementById('cartItemsList');
-    const footer = document.getElementById('cartFooter');
-
-    if (cart.length === 0) {
-        emptyState.style.display = 'block';
-        itemsList.innerHTML = '';
-        footer.style.display = 'none';
-        return;
-    }
-
-    emptyState.style.display = 'none';
-    footer.style.display = 'block';
-
-    itemsList.innerHTML = cart.map((item, index) => `
-        <div class="cart-item">
-            <div class="cart-item-top">
-                <span class="cart-item-name">${item.name}</span>
-                <button class="cart-item-remove" data-index="${index}">
-                    <i class="fas fa-trash-alt"></i>
-                </button>
-            </div>
-            ${item.details ? `<p class="cart-item-details">${item.details}</p>` : ''}
-            <div class="cart-item-bottom">
-                <div class="cart-item-qty">
-                    <button class="cart-qty-btn" data-action="minus" data-index="${index}">−</button>
-                    <span>${item.quantity}</span>
-                    <button class="cart-qty-btn" data-action="plus" data-index="${index}">+</button>
-                </div>
-                <span class="cart-item-price">R$ ${(item.unitPrice * item.quantity).toFixed(2).replace('.', ',')}</span>
-            </div>
-        </div>
-    `).join('');
-
-    // Eventos
-    itemsList.querySelectorAll('.cart-qty-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const idx = parseInt(btn.dataset.index);
-            if (btn.dataset.action === 'minus') {
-                cart[idx].quantity--;
-                if (cart[idx].quantity <= 0) cart.splice(idx, 1);
-            } else {
-                cart[idx].quantity++;
-            }
-            updateCartScreen();
-            updateCartBadge();
-        });
-    });
-
-    itemsList.querySelectorAll('.cart-item-remove').forEach(btn => {
-        btn.addEventListener('click', () => {
-            cart.splice(parseInt(btn.dataset.index), 1);
-            updateCartScreen();
-            updateCartBadge();
-        });
-    });
-
-    // Total
-    const total = cart.reduce((sum, item) => sum + (item.unitPrice * item.quantity), 0);
-    document.getElementById('subtotalValue').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
-}
-
-// Enviar Pedido
-function submitOrder() {
-    if (cart.length === 0) {
-        alert('Adicione itens ao pedido!');
-        return;
-    }
-
-    const total = cart.reduce((sum, item) => sum + (item.unitPrice * item.quantity), 0);
-    
-    // Criar objeto do pedido
-    const pedido = {
-        mesa: tableNumber,
-        data: new Date().toLocaleString('pt-BR'),
-        itens: cart.map(item => ({
-            nome: item.name,
-            detalhes: item.details,
-            quantidade: item.quantity,
-            precoUnitario: item.unitPrice.toFixed(2),
-            subtotal: (item.unitPrice * item.quantity).toFixed(2)
-        })),
-        total: total.toFixed(2)
-    };
-
-    // Salvar no localStorage
-    const pedidosSalvos = JSON.parse(localStorage.getItem('pedidos') || '[]');
-    pedidosSalvos.push(pedido);
-    localStorage.setItem('pedidos', JSON.stringify(pedidosSalvos));
-
-    console.log('✅ PEDIDO ENVIADO:', JSON.stringify(pedido, null, 2));
-
-    // Limpar e mostrar confirmação
-    cart = [];
-    updateCartBadge();
-    document.getElementById('confirmedTable').textContent = tableNumber;
-    switchScreen('success');
+  } catch (erro) {
+    avisoGeral.textContent = 'Erro ao buscar CEP. Tente novamente!';
+    avisoGeral.classList.remove('oculto');
+    console.error('Erro na busca do CEP:', erro);
+  }
 }
