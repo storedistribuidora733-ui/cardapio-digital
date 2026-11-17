@@ -2,154 +2,252 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Cardápio Digital | Pedido na Mesa</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alison Burger</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-    <!-- Tela de Entrada -->
-    <div class="screen active" id="screenEntry">
-        <div class="entry-container">
-            <div class="brand">
-                <div class="logo-icon"><i class="fas fa-utensils"></i></div>
-                <h1>SABOR & ARTE</h1>
-                <p>Faça seu pedido direto pelo celular</p>
-            </div>
-            <div class="entry-card">
-                <label for="tableNumber">Número da Mesa</label>
-                <input type="number" id="tableNumber" placeholder="Ex: 12" min="1" autocomplete="off">
-                <button class="btn primary-btn" id="startBtn">
-                    <i class="fas fa-arrow-right"></i> Iniciar Pedido
-                </button>
-            </div>
+
+<div class="cabecalho-loja">
+    <div class="logo-redonda">
+        <i class="fas fa-hamburger"></i>
+    </div>
+    <h1 class="nome-loja">ALISON BURGER</h1>
+    <div class="linha-status">
+        <span class="ponto-status" id="cab-ponto-status"></span>
+        <span id="cab-texto-status" class="texto-status"></span>
+    </div>
+</div>
+
+<div class="categorias">
+    <button class="categoria-btn ativo" data-categoria="todos"><i class="fa fa-th-large"></i> Todos</button>
+    <button class="categoria-btn" data-categoria="hamburgueres"><i class="fa fa-burger"></i> Hambúrgueres</button>
+    <button class="categoria-btn" data-categoria="combos"><i class="fa fa-star"></i> Combos</button>
+    <button class="categoria-btn" data-categoria="bebidas"><i class="fa fa-glass-water"></i> Bebidas</button>
+    <button class="categoria-btn" data-categoria="acompanhamentos"><i class="fa fa-french-fries"></i> Acompanhamentos</button>
+</div>
+
+<div class="busca">
+    <i class="fa fa-search"></i>
+    <input type="text" id="campoBusca" placeholder="Buscar produtos...">
+</div>
+
+<div class="lista-produtos">
+    <div class="produto" data-categoria="hamburgueres" data-nome="Hambúrguer Simples" data-preco="10.00" data-tem-adicionais="sim" data-descricao="Pão, carne, queijo, alface e tomate fresquinhos." data-imagem="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80">
+        <div class="produto-imagem"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" alt="Hambúrguer Simples"></div>
+        <div class="produto-info">
+            <h2 class="produto-nome">Hambúrguer Simples</h2>
+            <p class="produto-descricao">Pão, carne, queijo, alface e tomate.</p>
         </div>
+        <p class="produto-preco">R$ 10,00</p>
+    </div>
+    
+    <div class="produto" data-categoria="hamburgueres" data-nome="Hambúrguer Duplo" data-preco="14.00" data-tem-adicionais="sim" data-descricao="Duas carnes suculentas, queijo e molho especial da casa." data-imagem="https://images.unsplash.com/photo-1550547660-d9450d859349?w=400&q=80">
+        <div class="produto-imagem"><img src="https://images.unsplash.com/photo-1550547660-d9450d859349?w=400&q=80" alt="Hambúrguer Duplo"></div>
+        <div class="produto-info">
+            <h3 class="produto-nome">Hambúrguer Duplo</h3>
+            <p class="produto-descricao">Duas carnes, queijo e molho da casa.</p>
+        </div>
+        <p class="produto-preco">R$ 14,00</p>
+    </div>
+    
+    <div class="produto" data-categoria="hamburgueres" data-nome="Bacon Burger" data-preco="16.00" data-tem-adicionais="sim" data-descricao="Carne, queijo, bacon crocante e molho de alho." data-imagem="https://images.unsplash.com/photo-1594212357290-571c2da90d5d?w=400&q=80">
+        <div class="produto-imagem"><img src="https://images.unsplash.com/photo-1594212357290-571c2da90d5d?w=400&q=80" alt="Bacon Burger"></div>
+        <div class="produto-info">
+            <h3 class="produto-nome">Bacon Burger</h3>
+            <p class="produto-descricao">Com bacon crocante e molho de alho.</p>
+        </div>
+        <p class="produto-preco">R$ 16,00</p>
+    </div>
+    
+    <div class="produto" data-categoria="hamburgueres" data-nome="Alison Burger Especial" data-preco="22.00" data-tem-adicionais="sim" data-descricao="Três carnes, queijo prato e mussarela, bacon, ovo e molho secreto." data-imagem="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=400&q=80">
+        <div class="produto-imagem"><img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=400&q=80" alt="Alison Burger Especial"></div>
+        <div class="produto-info">
+            <h3 class="produto-nome">Alison Burger Especial</h3>
+            <p class="produto-descricao">O mais pedido da casa!</p>
+        </div>
+        <p class="produto-preco">R$ 22,00</p>
     </div>
 
-    <!-- Tela do Cardápio -->
-    <div class="screen" id="screenMenu">
-        <header class="menu-header">
-            <div class="header-left">
-                <span class="table-badge">Mesa <strong id="currentTable">--</strong></span>
-            </div>
-            <div class="header-right">
-                <button class="cart-icon-btn" id="cartBtn">
-                    <i class="fas fa-shopping-basket"></i>
-                    <span class="cart-badge" id="cartBadge">0</span>
-                </button>
-            </div>
-        </header>
-
-        <!-- Categorias Roláveis -->
-        <nav class="categories-nav">
-            <div class="categories-wrapper">
-                <button class="cat-tab active" data-cat="all">
-                    <i class="fas fa-th-large"></i> Todos
-                </button>
-                <button class="cat-tab" data-cat="pizzas">
-                    <i class="fas fa-pizza-slice"></i> Pizzas
-                </button>
-                <button class="cat-tab" data-cat="meals">
-                    <i class="fas fa-utensils"></i> Pratos
-                </button>
-                <button class="cat-tab" data-cat="drinks">
-                    <i class="fas fa-glass-water"></i> Bebidas
-                </button>
-                <button class="cat-tab" data-cat="desserts">
-                    <i class="fas fa-cake-candles"></i> Sobremesas
-                </button>
-            </div>
-        </nav>
-
-        <!-- Lista de Produtos -->
-        <main class="products-container">
-            <div class="products-grid" id="productsGrid"></div>
-        </main>
-    </div>
-
-    <!-- Tela do Carrinho -->
-    <div class="screen" id="screenCart">
-        <header class="menu-header">
-            <button class="back-btn" id="backToMenu">
-                <i class="fas fa-chevron-left"></i>
-            </button>
-            <h2>Meu Pedido</h2>
-            <div style="width:40px;"></div>
-        </header>
-        <div class="cart-content">
-            <div class="empty-cart" id="emptyCart">
-                <i class="fas fa-shopping-basket"></i>
-                <p>Nenhum item adicionado</p>
-                <button class="btn primary-btn" id="goToMenuBtn">Ver Cardápio</button>
-            </div>
-            <div class="cart-items-list" id="cartItemsList"></div>
+    <div class="produto" data-categoria="combos" data-nome="Combo Simples" data-preco="18.00" data-tem-adicionais="sim" data-descricao="1 Hambúrguer Simples + Batata Frita Pequena + Refrigerante Lata." data-imagem="https://images.unsplash.com/photo-1590087765004-8ac4e1c0e8b6?w=400&q=80">
+        <div class="produto-imagem"><img src="https://images.unsplash.com/photo-1590087765004-8ac4e1c0e8b6?w=400&q=80" alt="Combo Simples"></div>
+        <div class="produto-info">
+            <h3 class="produto-nome">Combo Simples</h3>
+            <p class="produto-descricao">Lanches + Batata + Refrigerante.</p>
         </div>
-        <div class="cart-footer" id="cartFooter" style="display:none;">
-            <div class="subtotal-row">
-                <span>Subtotal</span>
-                <strong id="subtotalValue">R$ 0,00</strong>
-            </div>
-            <button class="btn confirm-btn" id="submitOrderBtn">
-                <i class="fas fa-check-circle"></i> Confirmar Pedido
-            </button>
+        <p class="produto-preco">R$ 18,00</p>
+    </div>
+    
+    <div class="produto" data-categoria="combos" data-nome="Combo Duplo" data-preco="25.00" data-tem-adicionais="sim" data-descricao="1 Hambúrguer Duplo + Batata Frita Grande + Refrigerante 1L." data-imagem="https://images.unsplash.com/photo-1606755888529-85a65a7d15e0?w=400&q=80">
+        <div class="produto-imagem"><img src="https://images.unsplash.com/photo-1606755888529-85a65a7d15e0?w=400&q=80" alt="Combo Duplo"></div>
+        <div class="produto-info">
+            <h3 class="produto-nome">Combo Duplo</h3>
+            <p class="produto-descricao">Mais porções para você!</p>
+        </div>
+        <p class="produto-preco">R$ 25,00</p>
+    </div>
+    
+    <div class="produto" data-categoria="bebidas" data-nome="Coca-Cola Lata 350ml" data-preco="5.00" data-tem-adicionais="nao" data-descricao="Lata gelada de Coca-Cola." data-imagem="https://images.unsplash.com/photo-1554866531-0e5684a20d22?w=400&q=80">
+        <div class="produto-imagem"><img src="https://images.unsplash.com/photo-1554866531-0e5684a20d22?w=400&q=80" alt="Coca Lata"></div>
+        <div class="produto-info">
+            <h3 class="produto-nome">Coca-Cola Lata</h3>
+            <p class="produto-descricao">350ml bem gelada.</p>
+        </div>
+        <p class="produto-preco">R$ 5,00</p>
+    </div>
+</div>
+
+<div id="modal-produto" class="oculto">
+    <div class="cabecalho-detalhe">
+        <button id="btn-voltar">&larr;</button>
+        <img id="img-detalhe" alt="">
+    </div>
+    <div class="conteudo-detalhe">
+        <h2 id="nome-detalhe"></h2>
+        <p id="descricao-detalhe"></p>
+        <div class="precos">
+            <span id="preco-original" style="color:#999; text-decoration:line-through; margin-right:8px;"></span>
+            <span class="preco-promocional" id="preco-promocional"></span>
+        </div>
+        <div id="bloco-adicionais" class="bloco-adicionais">
+            <h3 style="font-size:1rem; margin-bottom:8px;">Adicionais</h3>
+            <div id="lista-adicionais"></div>
+        </div>
+        <div class="bloco-observacao-item">
+            <label>Observação deste produto:</label>
+            <textarea id="observacao-item" placeholder="Ex: Sem cebola, bem passado, sem gelo..." rows="2"></textarea>
         </div>
     </div>
-
-    <!-- Tela de Confirmação -->
-    <div class="screen" id="screenSuccess">
-        <div class="success-container">
-            <div class="success-animation">
-                <i class="fas fa-check"></i>
-            </div>
-            <h2>Pedido Enviado! 🎉</h2>
-            <p>Seu pedido da <strong>Mesa <span id="confirmedTable">--</span></strong> foi enviado para a cozinha.</p>
-            <p class="wait-note">Em breve chegará até você</p>
-            <button class="btn primary-btn" id="newOrderBtn">
-                <i class="fas fa-plus"></i> Fazer Outro Pedido
-            </button>
+    <div class="rodape-detalhe">
+        <div class="qtd-detalhe">
+            <button id="diminuir-qtd">&minus;</button>
+            <span id="qtd-atual">1</span>
+            <button id="aumentar-qtd">+</button>
         </div>
+        <button id="btn-adicionar-detalhe">Adicionar R$ 0,00</button>
     </div>
+</div>
 
-    <!-- Modal de Produto -->
-    <div class="modal-backdrop" id="modalBackdrop"></div>
-    <div class="product-modal" id="productModal">
-        <button class="modal-close-btn" id="modalCloseBtn">
-            <i class="fas fa-times"></i>
-        </button>
-        <div class="modal-body">
-            <img class="product-modal-img" id="modalImg" src="" alt="">
-            <div class="product-modal-info">
-                <h2 id="modalName"></h2>
-                <p class="modal-desc" id="modalDesc"></p>
-                <p class="modal-price" id="modalPrice"></p>
+<div id="modal-carrinho" class="oculto">
+    <div class="modal-conteudo">
+        <div class="modal-cabecalho">
+            <h3>Meu Carrinho</h3>
+            <button id="fechar-modal" class="fechar-modal">&times;</button>
+        </div>
+        <div id="aviso-geral" class="oculto"></div>
+        <div id="lista-itens-carrinho"></div>
 
-                <!-- Opções -->
-                <div class="options-section" id="optionsSection"></div>
+        <div class="resumo-valores">
+            <div class="linha-valor">
+                <span>Subtotal dos itens</span>
+                <span>R$ <span id="subtotal-itens">0,00</span></span>
+            </div>
+            <div class="linha-valor">
+                <span>Taxa de entrega</span>
+                <span>R$ <span id="valor-taxa-fixa">8,00</span></span>
+            </div>
+            <div class="linha-valor total">
+                <strong>Total do pedido</strong>
+                <strong>R$ <span id="valor-total">0,00</span></strong>
+            </div>
+        </div>
 
-                <!-- Observação -->
-                <div class="note-section">
-                    <label>Observações</label>
-                    <textarea id="noteInput" placeholder="Ex: sem cebola, bem quente..."></textarea>
+        <div class="form-grupo">
+            <label>Nome completo *</label>
+            <input type="text" id="nome-cliente" placeholder="Seu nome">
+        </div>
+        <div class="form-grupo">
+            <label>Tipo de atendimento</label>
+            <select id="tipo-atendimento">
+                <option value="retirada">Retirada na loja</option>
+                <option value="entrega">Entrega</option>
+            </select>
+        </div>
+
+        <div id="campo-taxa-entrega" class="oculto form-grupo">
+            <label>Taxa de entrega (R$)</label>
+            <input type="text" id="taxa-entrega" value="8,00" class="input-desativado" readonly>
+        </div>
+
+        <div id="bloco-endereco" class="oculto">
+            <div class="form-grupo">
+                <label>CEP</label>
+                <input type="text" id="cep" placeholder="00000-000">
+            </div>
+            <div class="form-duplo form-grupo">
+                <div>
+                    <label>Número *</label>
+                    <input type="text" id="numero" placeholder="Nº">
                 </div>
-
-                <!-- Quantidade -->
-                <div class="qty-section">
-                    <span>Quantidade</span>
-                    <div class="qty-control">
-                        <button class="qty-minus" id="qtyMinus"><i class="fas fa-minus"></i></button>
-                        <span id="qtyValue">1</span>
-                        <button class="qty-plus" id="qtyPlus"><i class="fas fa-plus"></i></button>
-                    </div>
+                <div>
+                    <label>Complemento</label>
+                    <input type="text" id="complemento" placeholder="Apto/Casa">
                 </div>
-
-                <button class="btn add-cart-btn" id="addToCartBtn">
-                    <i class="fas fa-cart-plus"></i> Adicionar — <span id="addTotal">R$ 0,00</span>
-                </button>
+            </div>
+            <div class="form-grupo">
+                <label>Rua</label>
+                <input type="text" id="rua" readonly>
+            </div>
+            <div class="form-duplo form-grupo">
+                <div>
+                    <label>Bairro</label>
+                    <input type="text" id="bairro" readonly>
+                </div>
+                <div>
+                    <label>Cidade/UF</label>
+                    <input type="text" id="cidade-uf" readonly>
+                </div>
             </div>
         </div>
+        <div class="form-grupo">
+            <label>Forma de pagamento</label>
+            <select id="forma-pagamento">
+                <option value="Dinheiro">Dinheiro</option>
+                <option value="Pix">Pix</option>
+                <option value="Cartão">Cartão</option>
+            </select>
+        </div>
+        <div class="form-grupo">
+            <label>Observação geral do pedido</label>
+            <input type="text" id="observacao" placeholder="Ex: Entregar até às 19h...">
+        </div>
+        <div class="botoes-modal">
+            <button id="btn-limpar" class="btn-fechar">Limpar Carrinho</button>
+            <button id="btn-finalizar" class="btn-finalizar">Enviar Pedido</button>
+        </div>
     </div>
+</div>
 
-    <script src="script.js"></script>
+<div id="alerta-fechado" class="oculto">
+    <div class="alerta-caixa">
+        <h2>LOJA FECHADA</h2>
+        <p>Aberto das 07:00 às 23:00</p>
+        <button id="btn-entendi" class="btn-entendi">Entendi</button>
+    </div>
+</div>
+
+<!-- ✅ CARRINHO COM ÍCONE NO LUGAR DA BOLA -->
+<div class="carrinho-fixo" id="carrinho-container">
+    <div class="carrinho-conteudo">
+        <div class="grupo-qtd-valor">
+            <div class="icone-carrinho-badge">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="badge-qtd" id="badge-qtd">0</span>
+            </div>
+            <span class="texto-valor" id="resumo-valor">R$ 0,00</span>
+        </div>
+        <button class="btn-ver-carrinho" id="abrir-carrinho">Ver Carrinho</button>
+    </div>
+</div>
+
+<a href="https://wa.me/5519989021323" target="_blank" rel="noopener" class="botao-whatsapp" title="Fale conosco">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="script.js"></script>
 </body>
 </html>
